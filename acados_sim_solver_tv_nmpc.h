@@ -34,7 +34,7 @@
 #include "acados_c/sim_interface.h"
 #include "acados_c/external_function_interface.h"
 
-#define TV_NMPC_NX     11
+#define TV_NMPC_NX     7
 #define TV_NMPC_NZ     0
 #define TV_NMPC_NU     4
 #define TV_NMPC_NP     8

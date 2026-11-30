@@ -46,7 +46,7 @@ extern "C" {
   #endif
 #endif
 
-static const casadi_int casadi_s0[15] = {11, 1, 0, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+static const casadi_int casadi_s0[11] = {7, 1, 0, 7, 0, 1, 2, 3, 4, 5, 6};
 static const casadi_int casadi_s1[12] = {8, 1, 0, 8, 0, 1, 2, 3, 4, 5, 6, 7};
 static const casadi_int casadi_s2[5] = {1, 1, 0, 1, 0};
 
@@ -63,14 +63,14 @@ void casadi_copy(const casadi_real* x, casadi_int n, casadi_real* y) {
 
 casadi_real casadi_sq(casadi_real x) { return x*x;}
 
-/* tv_nmpc_cost_ext_cost_e_fun:(i0[11],i1[8])->(o0) */
+/* tv_nmpc_cost_ext_cost_e_fun:(i0[7],i1[8])->(o0) */
 static int casadi_f0(const casadi_real** arg, casadi_real** res, casadi_int* iw, casadi_real* w, void* mem) {
   casadi_real *rr, *ss;
-  casadi_real w0, *w1=w+1, w2, *w3=w+13, w4;
+  casadi_real w0, *w1=w+1, w2, *w3=w+9, w4;
   /* #0: @0 = 10000 */
   w0 = 10000.;
   /* #1: @1 = input[0][0] */
-  casadi_copy(arg[0], 11, w1);
+  casadi_copy(arg[0], 7, w1);
   /* #2: @2 = @1[2] */
   for (rr=(&w2), ss=w1+2; ss!=w1+3; ss+=1) *rr++ = *ss;
   /* #3: @3 = input[1][0] */
@@ -136,7 +136,7 @@ CASADI_SYMBOL_EXPORT int tv_nmpc_cost_ext_cost_e_fun_work(casadi_int *sz_arg, ca
   if (sz_arg) *sz_arg = 4;
   if (sz_res) *sz_res = 2;
   if (sz_iw) *sz_iw = 0;
-  if (sz_w) *sz_w = 22;
+  if (sz_w) *sz_w = 18;
   return 0;
 }
 

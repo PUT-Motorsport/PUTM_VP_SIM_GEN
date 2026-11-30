@@ -244,7 +244,7 @@ static ocp_nlp_dims* tv_nmpc_acados_create_setup_dimensions(tv_nmpc_solver_capsu
     nsbx[0] = 0;
     ns[0] = NS0;
     
-    nbxe[0] = 11;
+    nbxe[0] = 7;
     
     ny[0] = NY0;
     nh[0] = NH0;
@@ -424,6 +424,10 @@ void tv_nmpc_acados_create_set_default_parameters(tv_nmpc_solver_capsule* capsul
     const int N = capsule->nlp_solver_plan->N;
     // initialize parameters to nominal value
     double* p = calloc(NP, sizeof(double));
+    p[3] = 700;
+    p[4] = 700;
+    p[5] = 700;
+    p[6] = 700;
 
     for (int i = 0; i <= N; i++) {
         tv_nmpc_acados_update_params(capsule, i, p, NP);
@@ -555,34 +559,26 @@ void tv_nmpc_acados_setup_nlp_in(tv_nmpc_solver_capsule* capsule, const int N, d
     Zl[1] = 1000;
     Zl[2] = 1000;
     Zl[3] = 1000;
-    Zl[4] = 1000;
-    Zl[5] = 1000;
-    Zl[6] = 1000;
-    Zl[7] = 1000;
     Zu[0] = 1000;
     Zu[1] = 1000;
     Zu[2] = 1000;
     Zu[3] = 1000;
-    Zu[4] = 1000;
-    Zu[5] = 1000;
-    Zu[6] = 1000;
-    Zu[7] = 1000;
+    Zu[4] = 10000;
+    Zu[5] = 10000;
+    Zu[6] = 10000;
+    Zu[7] = 10000;
     zl[0] = 10;
     zl[1] = 10;
     zl[2] = 10;
     zl[3] = 10;
-    zl[4] = 100;
-    zl[5] = 100;
-    zl[6] = 100;
-    zl[7] = 100;
     zu[0] = 10;
     zu[1] = 10;
     zu[2] = 10;
     zu[3] = 10;
-    zu[4] = 100;
-    zu[5] = 100;
-    zu[6] = 100;
-    zu[7] = 100;
+    zu[4] = 100000;
+    zu[5] = 100000;
+    zu[6] = 100000;
+    zu[7] = 100000;
 
     for (int i = 1; i < N; i++)
     {
@@ -607,15 +603,13 @@ void tv_nmpc_acados_setup_nlp_in(tv_nmpc_solver_capsule* capsule, const int N, d
     idxbx0[4] = 4;
     idxbx0[5] = 5;
     idxbx0[6] = 6;
-    idxbx0[7] = 7;
-    idxbx0[8] = 8;
-    idxbx0[9] = 9;
-    idxbx0[10] = 10;
 
     double* lubx0 = calloc(2*NBX0, sizeof(double));
     double* lbx0 = lubx0;
     double* ubx0 = lubx0 + NBX0;
     // change only the non-zero elements:
+    lbx0[0] = 1;
+    ubx0[0] = 1;
 
     ocp_nlp_constraints_model_set(nlp_config, nlp_dims, nlp_in, nlp_out, 0, "idxbx", idxbx0);
     ocp_nlp_constraints_model_set(nlp_config, nlp_dims, nlp_in, nlp_out, 0, "lbx", lbx0);
@@ -623,7 +617,7 @@ void tv_nmpc_acados_setup_nlp_in(tv_nmpc_solver_capsule* capsule, const int N, d
     free(idxbx0);
     free(lubx0);
     // idxbxe_0
-    int* idxbxe_0 = malloc(11 * sizeof(int));
+    int* idxbxe_0 = malloc(7 * sizeof(int));
     idxbxe_0[0] = 0;
     idxbxe_0[1] = 1;
     idxbxe_0[2] = 2;
@@ -631,10 +625,6 @@ void tv_nmpc_acados_setup_nlp_in(tv_nmpc_solver_capsule* capsule, const int N, d
     idxbxe_0[4] = 4;
     idxbxe_0[5] = 5;
     idxbxe_0[6] = 6;
-    idxbxe_0[7] = 7;
-    idxbxe_0[8] = 8;
-    idxbxe_0[9] = 9;
-    idxbxe_0[10] = 10;
     ocp_nlp_constraints_model_set(nlp_config, nlp_dims, nlp_in, nlp_out, 0, "idxbxe", idxbxe_0);
     free(idxbxe_0);
 
@@ -686,20 +676,20 @@ void tv_nmpc_acados_setup_nlp_in(tv_nmpc_solver_capsule* capsule, const int N, d
 
     // x
     int* idxbx = malloc(NBX * sizeof(int));
-    idxbx[0] = 7;
-    idxbx[1] = 8;
-    idxbx[2] = 9;
-    idxbx[3] = 10;
+    idxbx[0] = 3;
+    idxbx[1] = 4;
+    idxbx[2] = 5;
+    idxbx[3] = 6;
     double* lubx = calloc(2*NBX, sizeof(double));
     double* lbx = lubx;
     double* ubx = lubx + NBX;
-    lbx[0] = -50;
+    lbx[0] = -40;
     ubx[0] = 220;
-    lbx[1] = -50;
+    lbx[1] = -40;
     ubx[1] = 220;
-    lbx[2] = -50;
+    lbx[2] = -40;
     ubx[2] = 220;
-    lbx[3] = -50;
+    lbx[3] = -40;
     ubx[3] = 220;
 
     for (int i = 1; i < N; i++)
@@ -716,6 +706,14 @@ void tv_nmpc_acados_setup_nlp_in(tv_nmpc_solver_capsule* capsule, const int N, d
     double* luh = calloc(2*NH, sizeof(double));
     double* lh = luh;
     double* uh = luh + NH;
+    lh[0] = -1;
+    lh[1] = -1;
+    lh[2] = -1;
+    lh[3] = -1;
+    uh[0] = 0.9025;
+    uh[1] = 0.9025;
+    uh[2] = 0.9025;
+    uh[3] = 0.9025;
 
     for (int i = 1; i < N; i++)
     {
@@ -874,7 +872,7 @@ static void tv_nmpc_acados_create_set_opts(tv_nmpc_solver_capsule* capsule)
     ocp_nlp_solver_opts_set(nlp_config, nlp_opts, "levenberg_marquardt", &levenberg_marquardt);
 
     /* options QP solver */
-    int qp_solver_cond_N;const int qp_solver_cond_N_ori = 30;
+    int qp_solver_cond_N;const int qp_solver_cond_N_ori = 15;
     qp_solver_cond_N = N < qp_solver_cond_N_ori ? N : qp_solver_cond_N_ori; // use the minimum value here
     ocp_nlp_solver_opts_set(nlp_config, nlp_opts, "qp_cond_N", &qp_solver_cond_N);
 
@@ -884,7 +882,7 @@ static void tv_nmpc_acados_create_set_opts(tv_nmpc_solver_capsule* capsule)
     bool store_iterates = false;
     ocp_nlp_solver_opts_set(nlp_config, nlp_opts, "store_iterates", &store_iterates);
     // set HPIPM mode: should be done before setting other QP solver options
-    ocp_nlp_solver_opts_set(nlp_config, nlp_opts, "qp_hpipm_mode", "BALANCE");
+    ocp_nlp_solver_opts_set(nlp_config, nlp_opts, "qp_hpipm_mode", "SPEED");
 
 
 
@@ -948,6 +946,7 @@ void tv_nmpc_acados_set_nlp_out(tv_nmpc_solver_capsule* capsule)
     double* x0 = xu0;
 
     // initialize with x0
+    x0[0] = 1;
 
 
     double* u0 = xu0 + NX;

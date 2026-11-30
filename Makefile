@@ -37,40 +37,40 @@
 # model
 MODEL_SRC=
 
-MODEL_SRC+= tv_nmpc_model/tv_nmpc_expl_ode_fun.c
-MODEL_SRC+= tv_nmpc_model/tv_nmpc_expl_vde_forw.c
-MODEL_SRC+= tv_nmpc_model/tv_nmpc_expl_vde_adj.c
+MODEL_SRC+= tv_nmpc2_model/tv_nmpc2_expl_ode_fun.c
+MODEL_SRC+= tv_nmpc2_model/tv_nmpc2_expl_vde_forw.c
+MODEL_SRC+= tv_nmpc2_model/tv_nmpc2_expl_vde_adj.c
 
 MODEL_OBJ := $(MODEL_SRC:.c=.o)
 # optimal control problem - mostly CasADi exports
 OCP_SRC=
 
 
-OCP_SRC+= tv_nmpc_cost/tv_nmpc_cost_ext_cost_0_fun.c
-OCP_SRC+= tv_nmpc_cost/tv_nmpc_cost_ext_cost_0_fun_jac.c
-OCP_SRC+= tv_nmpc_cost/tv_nmpc_cost_ext_cost_0_fun_jac_hess.c
-OCP_SRC+= tv_nmpc_cost/tv_nmpc_cost_ext_cost_fun.c
-OCP_SRC+= tv_nmpc_cost/tv_nmpc_cost_ext_cost_fun_jac.c
-OCP_SRC+= tv_nmpc_cost/tv_nmpc_cost_ext_cost_fun_jac_hess.c
-OCP_SRC+= tv_nmpc_cost/tv_nmpc_cost_ext_cost_e_fun.c
-OCP_SRC+= tv_nmpc_cost/tv_nmpc_cost_ext_cost_e_fun_jac.c
-OCP_SRC+= tv_nmpc_cost/tv_nmpc_cost_ext_cost_e_fun_jac_hess.c
-OCP_SRC+= tv_nmpc_constraints/tv_nmpc_constr_h_fun.c
-OCP_SRC+= tv_nmpc_constraints/tv_nmpc_constr_h_fun_jac_uxt_zt.c
+OCP_SRC+= tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_0_fun.c
+OCP_SRC+= tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_0_fun_jac.c
+OCP_SRC+= tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_0_fun_jac_hess.c
+OCP_SRC+= tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_fun.c
+OCP_SRC+= tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_fun_jac.c
+OCP_SRC+= tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_fun_jac_hess.c
+OCP_SRC+= tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_e_fun.c
+OCP_SRC+= tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_e_fun_jac.c
+OCP_SRC+= tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_e_fun_jac_hess.c
+OCP_SRC+= tv_nmpc2_constraints/tv_nmpc2_constr_h_fun.c
+OCP_SRC+= tv_nmpc2_constraints/tv_nmpc2_constr_h_fun_jac_uxt_zt.c
 
-OCP_SRC+= acados_solver_tv_nmpc.c
+OCP_SRC+= acados_solver_tv_nmpc2.c
 
 OCP_OBJ := $(OCP_SRC:.c=.o)
 # for sim solver
-SIM_SRC= acados_sim_solver_tv_nmpc.c
+SIM_SRC= acados_sim_solver_tv_nmpc2.c
 SIM_OBJ := $(SIM_SRC:.c=.o)
 
 # for target example_sim
-EX_SIM_SRC= main_sim_tv_nmpc.c
+EX_SIM_SRC= main_sim_tv_nmpc2.c
 EX_SIM_OBJ := $(EX_SIM_SRC:.c=.o)
 EX_SIM_EXE := $(EX_SIM_SRC:.c=)
 # for target example
-EX_SRC= main_tv_nmpc.c
+EX_SRC= main_tv_nmpc2.c
 EX_OBJ := $(EX_SRC:.c=.o)
 EX_EXE := $(EX_SRC:.c=)
 
@@ -112,8 +112,8 @@ LDLIBS+= -lm
 LDLIBS+= 
 
 # libraries
-LIBACADOS_SOLVER=libacados_solver_tv_nmpc.so
-LIBACADOS_OCP_SOLVER=libacados_ocp_solver_tv_nmpc.so
+LIBACADOS_SOLVER=libacados_solver_tv_nmpc2.so
+LIBACADOS_OCP_SOLVER=libacados_ocp_solver_tv_nmpc2.so
 LIBACADOS_SIM_SOLVER=lib$(SIM_SRC:.c=.so)
 
 # virtual targets
@@ -162,7 +162,7 @@ ocp_cython: ocp_cython_o
 	-o acados_ocp_solver_pyx.so \
 	-Wl,-rpath=$(LIB_PATH) \
 	acados_ocp_solver_pyx.o \
-	$(abspath .)/libacados_ocp_solver_tv_nmpc.so \
+	$(abspath .)/libacados_ocp_solver_tv_nmpc2.so \
 	$(LDFLAGS) $(LDLIBS)
 
 
@@ -189,7 +189,7 @@ sim_cython: sim_cython_o
 	-o acados_sim_solver_pyx.so \
 	-Wl,-rpath=$(LIB_PATH) \
 	acados_sim_solver_pyx.o \
-	$(abspath .)/libacados_sim_solver_tv_nmpc.so \
+	$(abspath .)/libacados_sim_solver_tv_nmpc2.so \
 	$(LDFLAGS) $(LDLIBS)
 
 clean:
@@ -201,13 +201,13 @@ clean_ocp_shared_lib:
 	$(RM) $(OCP_OBJ)
 
 clean_ocp_cython:
-	$(RM) libacados_ocp_solver_tv_nmpc.so
-	$(RM) acados_solver_tv_nmpc.o
+	$(RM) libacados_ocp_solver_tv_nmpc2.so
+	$(RM) acados_solver_tv_nmpc2.o
 	$(RM) acados_ocp_solver_pyx.so
 	$(RM) acados_ocp_solver_pyx.o
 
 clean_sim_cython:
-	$(RM) libacados_sim_solver_tv_nmpc.so
-	$(RM) acados_sim_solver_tv_nmpc.o
+	$(RM) libacados_sim_solver_tv_nmpc2.so
+	$(RM) acados_sim_solver_tv_nmpc2.o
 	$(RM) acados_sim_solver_pyx.so
 	$(RM) acados_sim_solver_pyx.o

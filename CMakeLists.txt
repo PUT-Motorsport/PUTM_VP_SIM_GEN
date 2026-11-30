@@ -32,17 +32,17 @@
 
 cmake_minimum_required(VERSION 3.13)
 
-project(tv_nmpc)
+project(tv_nmpc2)
 
 # build options.
 
-option(BUILD_ACADOS_SOLVER_LIB "Should the solver library acados_solver_tv_nmpc be build?" OFF)
-option(BUILD_ACADOS_OCP_SOLVER_LIB "Should the OCP solver library acados_ocp_solver_tv_nmpc be build?" OFF)
-option(BUILD_ACADOS_OCP_SOLVER_STATIC_LIB "Should the static OCP solver library acados_ocp_solver_tv_nmpc_static be built?" OFF)
-option(BUILD_EXAMPLE "Should the example main_tv_nmpc be build?" OFF)
-option(BUILD_EXAMPLE_STATIC "Should the example main_tv_nmpc be build linking to the static OCP solver library?" OFF)
-option(BUILD_SIM_EXAMPLE "Should the simulation example main_sim_tv_nmpc be build?" OFF)
-option(BUILD_ACADOS_SIM_SOLVER_LIB "Should the simulation solver library acados_sim_solver_tv_nmpc be build?" OFF)
+option(BUILD_ACADOS_SOLVER_LIB "Should the solver library acados_solver_tv_nmpc2 be build?" OFF)
+option(BUILD_ACADOS_OCP_SOLVER_LIB "Should the OCP solver library acados_ocp_solver_tv_nmpc2 be build?" OFF)
+option(BUILD_ACADOS_OCP_SOLVER_STATIC_LIB "Should the static OCP solver library acados_ocp_solver_tv_nmpc2_static be built?" OFF)
+option(BUILD_EXAMPLE "Should the example main_tv_nmpc2 be build?" OFF)
+option(BUILD_EXAMPLE_STATIC "Should the example main_tv_nmpc2 be build linking to the static OCP solver library?" OFF)
+option(BUILD_SIM_EXAMPLE "Should the simulation example main_sim_tv_nmpc2 be build?" OFF)
+option(BUILD_ACADOS_SIM_SOLVER_LIB "Should the simulation solver library acados_sim_solver_tv_nmpc2 be build?" OFF)
 
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU" AND CMAKE_SYSTEM_NAME MATCHES "Windows")
@@ -64,14 +64,14 @@ endif()
 
 
 # object target names
-set(MODEL_OBJ model_tv_nmpc)
-set(OCP_OBJ ocp_tv_nmpc)
-set(SIM_OBJ sim_tv_nmpc)
+set(MODEL_OBJ model_tv_nmpc2)
+set(OCP_OBJ ocp_tv_nmpc2)
+set(SIM_OBJ sim_tv_nmpc2)
 # model
 set(MODEL_SRC
-    tv_nmpc_model/tv_nmpc_expl_ode_fun.c
-    tv_nmpc_model/tv_nmpc_expl_vde_forw.c
-    tv_nmpc_model/tv_nmpc_expl_vde_adj.c
+    tv_nmpc2_model/tv_nmpc2_expl_ode_fun.c
+    tv_nmpc2_model/tv_nmpc2_expl_vde_forw.c
+    tv_nmpc2_model/tv_nmpc2_expl_vde_adj.c
 )
 add_library(${MODEL_OBJ} OBJECT ${MODEL_SRC} )
 
@@ -80,30 +80,30 @@ add_library(${MODEL_OBJ} OBJECT ${MODEL_SRC} )
 if(${BUILD_ACADOS_SOLVER_LIB} OR ${BUILD_ACADOS_OCP_SOLVER_LIB} OR ${BUILD_ACADOS_OCP_SOLVER_STATIC_LIB} OR ${BUILD_EXAMPLE})
     set(OCP_SRC
 
-        tv_nmpc_cost/tv_nmpc_cost_ext_cost_0_fun.c
-        tv_nmpc_cost/tv_nmpc_cost_ext_cost_0_fun_jac.c
-        tv_nmpc_cost/tv_nmpc_cost_ext_cost_0_fun_jac_hess.c
-        tv_nmpc_cost/tv_nmpc_cost_ext_cost_fun.c
-        tv_nmpc_cost/tv_nmpc_cost_ext_cost_fun_jac.c
-        tv_nmpc_cost/tv_nmpc_cost_ext_cost_fun_jac_hess.c
-        tv_nmpc_cost/tv_nmpc_cost_ext_cost_e_fun.c
-        tv_nmpc_cost/tv_nmpc_cost_ext_cost_e_fun_jac.c
-        tv_nmpc_cost/tv_nmpc_cost_ext_cost_e_fun_jac_hess.c
-        tv_nmpc_constraints/tv_nmpc_constr_h_fun.c
-        tv_nmpc_constraints/tv_nmpc_constr_h_fun_jac_uxt_zt.c
-        acados_solver_tv_nmpc.c
+        tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_0_fun.c
+        tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_0_fun_jac.c
+        tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_0_fun_jac_hess.c
+        tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_fun.c
+        tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_fun_jac.c
+        tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_fun_jac_hess.c
+        tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_e_fun.c
+        tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_e_fun_jac.c
+        tv_nmpc2_cost/tv_nmpc2_cost_ext_cost_e_fun_jac_hess.c
+        tv_nmpc2_constraints/tv_nmpc2_constr_h_fun.c
+        tv_nmpc2_constraints/tv_nmpc2_constr_h_fun_jac_uxt_zt.c
+        acados_solver_tv_nmpc2.c
     )
     add_library(${OCP_OBJ} OBJECT ${OCP_SRC})
 endif()
 # for sim solver
 if(${BUILD_ACADOS_SOLVER_LIB} OR ${BUILD_EXAMPLE}
     OR ${BUILD_SIM_EXAMPLE} OR ${BUILD_ACADOS_SIM_SOLVER_LIB})
-    set(SIM_SRC acados_sim_solver_tv_nmpc.c)
+    set(SIM_SRC acados_sim_solver_tv_nmpc2.c)
     add_library(${SIM_OBJ} OBJECT ${SIM_SRC})
 endif()
 # for target example
-set(EX_SRC main_tv_nmpc.c)
-set(EX_EXE main_tv_nmpc)
+set(EX_SRC main_tv_nmpc2.c)
+set(EX_EXE main_tv_nmpc2)
 set(EXTERNAL_DIR)
 set(EXTERNAL_LIB)
 
@@ -141,7 +141,7 @@ link_libraries(${ACADOS_LINK_LIBS})
 # the targets
 # bundled_shared_lib
 if(${BUILD_ACADOS_SOLVER_LIB})
-    set(LIB_ACADOS_SOLVER acados_solver_tv_nmpc)
+    set(LIB_ACADOS_SOLVER acados_solver_tv_nmpc2)
     add_library(${LIB_ACADOS_SOLVER} SHARED
     $<TARGET_OBJECTS:${MODEL_OBJ}>
     $<TARGET_OBJECTS:${OCP_OBJ}>
@@ -151,7 +151,7 @@ endif(${BUILD_ACADOS_SOLVER_LIB})
 
 # ocp_shared_lib
 if(${BUILD_ACADOS_OCP_SOLVER_LIB})
-    set(LIB_ACADOS_OCP_SOLVER acados_ocp_solver_tv_nmpc)
+    set(LIB_ACADOS_OCP_SOLVER acados_ocp_solver_tv_nmpc2)
     add_library(${LIB_ACADOS_OCP_SOLVER} SHARED
     $<TARGET_OBJECTS:${MODEL_OBJ}>
     $<TARGET_OBJECTS:${OCP_OBJ}>)
@@ -163,7 +163,7 @@ endif(${BUILD_ACADOS_OCP_SOLVER_LIB})
 
 # ocp_static_lib
 if(${BUILD_ACADOS_OCP_SOLVER_STATIC_LIB})
-    set(LIB_ACADOS_OCP_SOLVER_STATIC acados_ocp_solver_tv_nmpc_static)
+    set(LIB_ACADOS_OCP_SOLVER_STATIC acados_ocp_solver_tv_nmpc2_static)
     add_library(${LIB_ACADOS_OCP_SOLVER_STATIC} STATIC
         $<TARGET_OBJECTS:${MODEL_OBJ}>
         $<TARGET_OBJECTS:${OCP_OBJ}>
@@ -192,15 +192,15 @@ endif(${BUILD_EXAMPLE_STATIC})
 
 # example_sim
 if(${BUILD_SIM_EXAMPLE})
-    set(EX_SIM_SRC main_sim_tv_nmpc.c)
-    set(EX_SIM_EXE main_sim_tv_nmpc)
+    set(EX_SIM_SRC main_sim_tv_nmpc2.c)
+    set(EX_SIM_EXE main_sim_tv_nmpc2)
     add_executable(${EX_SIM_EXE} ${EX_SIM_SRC} $<TARGET_OBJECTS:${MODEL_OBJ}> $<TARGET_OBJECTS:${SIM_OBJ}>)
     install(TARGETS ${EX_SIM_EXE} DESTINATION ${CMAKE_INSTALL_PREFIX})
 endif(${BUILD_SIM_EXAMPLE})
 
 # sim_shared_lib
 if(${BUILD_ACADOS_SIM_SOLVER_LIB})
-    set(LIB_ACADOS_SIM_SOLVER acados_sim_solver_tv_nmpc)
+    set(LIB_ACADOS_SIM_SOLVER acados_sim_solver_tv_nmpc2)
     add_library(${LIB_ACADOS_SIM_SOLVER} SHARED $<TARGET_OBJECTS:${MODEL_OBJ}> $<TARGET_OBJECTS:${SIM_OBJ}>)
     install(TARGETS ${LIB_ACADOS_SIM_SOLVER} DESTINATION ${CMAKE_INSTALL_PREFIX})
 endif(${BUILD_ACADOS_SIM_SOLVER_LIB})

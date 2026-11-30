@@ -36,13 +36,13 @@
 #include "acados_c/ocp_nlp_interface.h"
 #include "acados_c/external_function_interface.h"
 
-#define TV_NMPC_NX     11
+#define TV_NMPC_NX     7
 #define TV_NMPC_NZ     0
 #define TV_NMPC_NU     4
 #define TV_NMPC_NP     8
 #define TV_NMPC_NP_GLOBAL     0
 #define TV_NMPC_NBX    4
-#define TV_NMPC_NBX0   11
+#define TV_NMPC_NBX0   7
 #define TV_NMPC_NBU    4
 #define TV_NMPC_NSBX   4
 #define TV_NMPC_NSBU   0

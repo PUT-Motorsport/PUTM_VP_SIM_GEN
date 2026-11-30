@@ -49,11 +49,11 @@ extern "C" {
   #endif
 #endif
 
-static const casadi_int casadi_s0[15] = {11, 11, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2};
-static const casadi_int casadi_s1[15] = {11, 1, 0, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+static const casadi_int casadi_s0[11] = {7, 7, 0, 0, 0, 1, 1, 1, 1, 1, 2};
+static const casadi_int casadi_s1[11] = {7, 1, 0, 7, 0, 1, 2, 3, 4, 5, 6};
 static const casadi_int casadi_s2[12] = {8, 1, 0, 8, 0, 1, 2, 3, 4, 5, 6, 7};
 static const casadi_int casadi_s3[5] = {1, 1, 0, 1, 0};
-static const casadi_int casadi_s4[5] = {11, 1, 0, 1, 2};
+static const casadi_int casadi_s4[5] = {7, 1, 0, 1, 2};
 
 void casadi_copy(const casadi_real* x, casadi_int n, casadi_real* y) {
   casadi_int i;
@@ -83,14 +83,14 @@ void casadi_trans(const casadi_real* x, const casadi_int* sp_x, casadi_real* y,
   }
 }
 
-/* tv_nmpc_cost_ext_cost_e_fun_jac_hess:(i0[11],i1[8])->(o0,o1[11x1,1nz],o2[11x11,1nz]) */
+/* tv_nmpc_cost_ext_cost_e_fun_jac_hess:(i0[7],i1[8])->(o0,o1[7x1,1nz],o2[7x7,1nz]) */
 static int casadi_f0(const casadi_real** arg, casadi_real** res, casadi_int* iw, casadi_real* w, void* mem) {
   casadi_real *rr, *ss;
-  casadi_real w0, *w1=w+1, w2, *w3=w+13, w4;
+  casadi_real w0, *w1=w+1, w2, *w3=w+9, w4;
   /* #0: @0 = 10000 */
   w0 = 10000.;
   /* #1: @1 = input[0][0] */
-  casadi_copy(arg[0], 11, w1);
+  casadi_copy(arg[0], 7, w1);
   /* #2: @2 = @1[2] */
   for (rr=(&w2), ss=w1+2; ss!=w1+3; ss+=1) *rr++ = *ss;
   /* #3: @3 = input[1][0] */
@@ -105,7 +105,7 @@ static int casadi_f0(const casadi_real** arg, casadi_real** res, casadi_int* iw,
   w4  = (w0*w4);
   /* #8: output[0][0] = @4 */
   if (res[0]) res[0][0] = w4;
-  /* #9: @4 = zeros(11x1,1nz) */
+  /* #9: @4 = zeros(7x1,1nz) */
   w4 = 0.;
   /* #10: @2 = (2.*@2) */
   w2 = (2.* w2 );
@@ -115,9 +115,9 @@ static int casadi_f0(const casadi_real** arg, casadi_real** res, casadi_int* iw,
   for (rr=(&w4)+0, ss=(&w0); rr!=(&w4)+1; rr+=1) *rr = *ss++;
   /* #13: output[1][0] = @4 */
   if (res[1]) res[1][0] = w4;
-  /* #14: @4 = zeros(11x11,1nz) */
+  /* #14: @4 = zeros(7x7,1nz) */
   w4 = 0.;
-  /* #15: @0 = zeros(11x1,1nz) */
+  /* #15: @0 = zeros(7x1,1nz) */
   w0 = 0.;
   /* #16: @2 = 20000 */
   w2 = 20000.;
@@ -185,8 +185,8 @@ CASADI_SYMBOL_EXPORT const casadi_int* tv_nmpc_cost_ext_cost_e_fun_jac_hess_spar
 CASADI_SYMBOL_EXPORT int tv_nmpc_cost_ext_cost_e_fun_jac_hess_work(casadi_int *sz_arg, casadi_int* sz_res, casadi_int *sz_iw, casadi_int *sz_w) {
   if (sz_arg) *sz_arg = 4;
   if (sz_res) *sz_res = 4;
-  if (sz_iw) *sz_iw = 12;
-  if (sz_w) *sz_w = 22;
+  if (sz_iw) *sz_iw = 8;
+  if (sz_w) *sz_w = 18;
   return 0;
 }
 

@@ -70,23 +70,15 @@ int main()
     x_current[4] = 0.0;
     x_current[5] = 0.0;
     x_current[6] = 0.0;
-    x_current[7] = 0.0;
-    x_current[8] = 0.0;
-    x_current[9] = 0.0;
-    x_current[10] = 0.0;
 
   
-    x_current[0] = 0;
+    x_current[0] = 1;
     x_current[1] = 0;
     x_current[2] = 0;
     x_current[3] = 0;
     x_current[4] = 0;
     x_current[5] = 0;
     x_current[6] = 0;
-    x_current[7] = 0;
-    x_current[8] = 0;
-    x_current[9] = 0;
-    x_current[10] = 0;
     
   
 
@@ -102,10 +94,10 @@ int main()
     p[0] = 0;
     p[1] = 0;
     p[2] = 0;
-    p[3] = 0;
-    p[4] = 0;
-    p[5] = 0;
-    p[6] = 0;
+    p[3] = 700;
+    p[4] = 700;
+    p[5] = 700;
+    p[6] = 700;
     p[7] = 0;
 
     tv_nmpc_acados_sim_update_params(capsule, p, NP);

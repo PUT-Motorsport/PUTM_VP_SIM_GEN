@@ -172,6 +172,10 @@ int tv_nmpc_acados_sim_create(tv_nmpc_sim_solver_capsule * capsule)
     /* initialize parameter values */
     double* p = calloc(np, sizeof(double));
     
+    p[3] = 700;
+    p[4] = 700;
+    p[5] = 700;
+    p[6] = 700;
 
     tv_nmpc_acados_sim_update_params(capsule, p, np);
     free(p);
@@ -179,8 +183,8 @@ int tv_nmpc_acados_sim_create(tv_nmpc_sim_solver_capsule * capsule)
 
     /* initialize input */
     // x
-    double x0[11];
-    for (int ii = 0; ii < 11; ii++)
+    double x0[7];
+    for (int ii = 0; ii < 7; ii++)
         x0[ii] = 0.0;
 
     sim_in_set(tv_nmpc_sim_config, tv_nmpc_sim_dims,
@@ -196,11 +200,11 @@ int tv_nmpc_acados_sim_create(tv_nmpc_sim_solver_capsule * capsule)
                tv_nmpc_sim_in, "u", u0);
 
     // S_forw
-    double S_forw[165];
-    for (int ii = 0; ii < 165; ii++)
+    double S_forw[77];
+    for (int ii = 0; ii < 77; ii++)
         S_forw[ii] = 0.0;
-    for (int ii = 0; ii < 11; ii++)
-        S_forw[ii + ii * 11 ] = 1.0;
+    for (int ii = 0; ii < 7; ii++)
+        S_forw[ii + ii * 7 ] = 1.0;
 
 
     sim_in_set(tv_nmpc_sim_config, tv_nmpc_sim_dims,
